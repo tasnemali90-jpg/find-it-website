@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find It – Lost Today. Found Tomorrow.</title>
+<meta name="claude:search" content="Find It is a school lost-and-found website. Students report lost items with a photo, get a unique QR code, and anyone who finds the item scans the code and reports it found. Navy, blue and yellow friendly design, like a mini startup product. Also known as a school lost property tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--onok:#fff;--navy:#0B2A5B;--blue:#1E6BFF;--sky:#DCEBFF;--yellow:#FFC93C;--bg:#F5F9FF;--card:#fff;--text:#12264A;--muted:#566789;--line:#D5E3F8;--green:#0E8F48;--red:#C93636;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--onok:#032;--bg:#07142D;--card:#0F2247;--text:#EAF1FF;--muted:#A9BAD9;--line:#223A6B;--sky:#14305F;--green:#4ADE80;--red:#FF8080;color-scheme:dark}}
+:root[data-theme="dark"]{--onok:#032;--bg:#07142D;--card:#0F2247;--text:#EAF1FF;--muted:#A9BAD9;--line:#223A6B;--sky:#14305F;--green:#4ADE80;--red:#FF8080;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.6 Nunito,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:30}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.15;margin:0 0 .5rem}
+h1{font-size:clamp(2.2rem,6vw,3.6rem)}h2{font-size:clamp(1.7rem,4vw,2.3rem)}h3{font-size:1.2rem}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:2.5rem 1.2rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy);color:#fff}
+.nav{max-width:1100px;margin:0 auto;padding:.6rem 1.2rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.5rem;text-decoration:none;font:700 1.6rem Fredoka,sans-serif}
+.logo svg{width:34px;height:34px}
+.links{margin-left:auto;display:flex;gap:.2rem;flex-wrap:wrap}
+.links a{text-decoration:none;padding:.45rem .8rem;border-radius:99px;font-weight:600;font-size:.95rem}
+.links a:hover,.links a.on{background:rgba(255,255,255,.15)}
+.links a.on{background:var(--yellow);color:var(--navy)}
+.burger{display:none;margin-left:auto;background:none;border:2px solid #fff;color:#fff;border-radius:10px;padding:.3rem .7rem;font-size:1.2rem}
+@media(max-width:860px){.burger{display:block}.links{display:none;width:100%;flex-direction:column;margin:0}.links.open{display:flex}.links a{padding:.7rem 1rem}}
+.btn{display:inline-block;border:0;border-radius:99px;padding:.85rem 1.5rem;font:700 1.05rem Fredoka,sans-serif;text-decoration:none;cursor:pointer;background:var(--blue);color:#fff;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.y{background:var(--yellow);color:var(--navy)}
+.btn.o{background:transparent;color:inherit;border:2px solid currentColor}
+.btn.big{font-size:1.35rem;padding:1.1rem 2rem;width:100%;text-align:center}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.hero{background:var(--navy);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding-top:3rem;padding-bottom:3rem}
+.hero p{font-size:1.2rem;color:#CFE0FF;max-width:34rem}
+.hero .tag{display:inline-block;background:var(--yellow);color:var(--navy);font:600 1.1rem Fredoka,Nunito,sans-serif;padding:.3rem 1rem;border-radius:99px;margin-top:1.5rem}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem}
+.hero svg{width:100%;height:auto;max-height:420px}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}}
+.sec-sky{background:var(--sky)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.1rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.1rem;margin-top:1.5rem}
+.box{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:1.4rem}
+.box .ic{font-size:2.2rem;width:64px;height:64px;display:grid;place-items:center;background:var(--sky);border-radius:18px;margin-bottom:.7rem}
+.box .n{font:700 .9rem Fredoka,Nunito,sans-serif;color:var(--blue)}
+.card{display:block;text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--blue)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--sky)}
+.cb{padding:1rem 1.1rem 1.2rem}
+.cb p{margin:.2rem 0 .6rem;color:var(--muted);font-size:.95rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cb small{color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.4rem}
+.tag2{font-size:.8rem;font-weight:800;background:var(--sky);padding:.15rem .7rem;border-radius:99px}
+.st{font-size:.8rem;font-weight:800;padding:.15rem .7rem;border-radius:99px}
+.st.Lost{background:var(--blue);color:#fff}.st.Found{background:var(--green);color:var(--onok)}
+.controls{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.2rem 0}
+input,select,textarea{width:100%;font:inherit;color:var(--text);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:.75rem 1rem}
+.controls input{flex:1 1 240px;width:auto}.controls select{width:auto}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;width:100%}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--text);border-radius:99px;padding:.35rem 1rem;font:600 .95rem Nunito,system-ui,sans-serif;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+form .f{margin-bottom:1rem}
+label{display:block;font-weight:800;margin-bottom:.3rem}
+.err{color:var(--red);font-size:.9rem;font-weight:600;min-height:1.1em;display:block}
+.hint{color:var(--muted);font-size:.9rem}
+.formbox{max-width:640px;margin:1.5rem auto 0}
+.ok{background:var(--card);border:3px solid var(--green);border-radius:22px;padding:1.5rem;text-align:center}
+.ok h2{color:var(--green)}
+.qr{display:inline-block;background:#fff;padding:14px;border-radius:16px;border:2px solid var(--line);line-height:0}
+.qr img,.qr canvas{max-width:100%}
+.itemgrid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1rem}
+@media(max-width:760px){.itemgrid{grid-template-columns:1fr}}
+.big{width:100%;border-radius:22px;border:2px solid var(--line);aspect-ratio:4/3;object-fit:cover;background:var(--sky)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;margin:1rem 0}dt{font-weight:800}dd{margin:0}
+.banner{background:var(--card);border:3px solid var(--green);border-radius:18px;padding:1rem 1.2rem;margin:1rem 0}
+.priv{background:var(--sky);border-radius:14px;padding:.8rem 1rem;font-size:.92rem;margin-top:1rem}
+.center{text-align:center}
+footer{background:var(--navy);color:#CFE0FF;text-align:center;padding:1.8rem 1.2rem}
+footer b{font-family:Fredoka,Nunito,sans-serif;color:var(--yellow);font-size:1.2rem}
+footer button{background:none;border:0;color:#CFE0FF;text-decoration:underline;cursor:pointer;font:inherit;margin-top:.5rem}
+#toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,150%);background:var(--navy);color:#fff;padding:.8rem 1.4rem;border-radius:14px;font-weight:700;z-index:40;transition:transform .3s;max-width:90vw;text-align:center;border:2px solid var(--yellow)}
+#toast.show{transform:translate(-50%,0)}#toast.bad{border-color:#ff7b7b}
+.empty{grid-column:1/-1;text-align:center;padding:2rem;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="#home" aria-label="Find It home"><svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="11" fill="none" stroke="#FFC93C" stroke-width="5"/><path d="M26 26l10 10" stroke="#FFC93C" stroke-width="5" stroke-linecap="round"/><path d="M12 17l4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Find It</a>
+<button class="burger" id="burger" aria-label="Open menu">☰</button>
+<nav class="links" id="links">
+<a href="#home" data-r="home">Home</a><a href="#lost" data-r="lost">Lost Items</a><a href="#report-lost" data-r="report-lost">Report a Lost Item</a><a href="#found" data-r="found">Report a Found Item</a><a href="#how" data-r="how">How It Works</a><a href="#contact" data-r="contact">Contact Us</a>
+</nav></div></header>
+<main id="app"></main>
+<footer><b>Find It</b><br>Lost Today. Found Tomorrow.<br><small>No accounts. No phone numbers. Items are collected through the school office.</small><br><button id="reset">Reset demo data</button></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const CATS=['Books','Bags','Water Bottles','Stationery','Other'];
+const KEY='findit-items-v1';
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};
+const fmt=d=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+function art(cat,c){
+  const f={Bags:`<path d="M80 62Q100 28 120 62" stroke="#0B2A5B" stroke-width="9" fill="none"/><rect x="55" y="55" width="90" height="110" rx="30" fill="${c}"/><rect x="72" y="105" width="56" height="40" rx="10" fill="#0B2A5B" opacity=".35"/><path d="M72 88h56" stroke="#FFC93C" stroke-width="5" stroke-linecap="round"/>`,
+  Books:`<rect x="45" y="120" width="110" height="30" rx="6" fill="${c}"/><rect x="55" y="88" width="95" height="30" rx="6" fill="#FFC93C"/><rect x="50" y="56" width="100" height="30" rx="6" fill="#0B2A5B"/><path d="M60 135h60M70 103h50" stroke="#fff" stroke-width="4" opacity=".7"/>`,
+  'Water Bottles':`<rect x="84" y="28" width="32" height="26" rx="8" fill="#0B2A5B"/><rect x="68" y="50" width="64" height="120" rx="20" fill="${c}"/><rect x="68" y="85" width="64" height="24" fill="#fff" opacity=".45"/>`,
+  Stationery:`<rect x="62" y="40" width="76" height="120" rx="10" fill="${c}"/><path d="M76 40v120" stroke="#fff" stroke-width="4" opacity=".6"/><rect x="92" y="62" width="34" height="22" rx="5" fill="#FFC93C"/><path d="M92 105h34M92 120h34" stroke="#fff" stroke-width="4" opacity=".6"/>`,
+  Other:`<rect x="45" y="80" width="110" height="75" rx="16" fill="${c}"/><path d="M80 80v-14a8 8 0 018-8h24a8 8 0 018 8v14" stroke="#0B2A5B" stroke-width="7" fill="none"/><rect x="45" y="108" width="110" height="10" fill="#FFC93C"/>`}[cat]||'';
+  return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#DCEBFF"/><ellipse cx="100" cy="172" rx="62" ry="9" fill="#0B2A5B" opacity=".12"/>${f}</svg>`);
+}
+const SAMPLES=[
+ ['l1','Blue Backpack with Rocket Patch','Bags','Navy-and-blue school backpack with a small rocket patch on the front pocket. Yellow zipper pulls.','#1E6BFF','Lost',2],
+ ['l2','Green Math Notebook','Stationery','Green hardcover notebook labelled Grade 8 Math. Has a folded corner on the first page.','#12A150','Lost',3],
+ ['l3','Steel Bottle with Stickers','Water Bottles','Silver 750 ml water bottle covered in football and star stickers. Small dent near the bottom.','#9BB3D6','Lost',1],
+ ['l4','Science Textbook, Grade 8','Books','Blue science textbook with a name label inside the cover. Slightly bent spine.','#1E6BFF','Found',5],
+ ['l5','Yellow Lunch Box','Other','Yellow insulated lunch box with a blue zipper and a black handle.','#FFC93C','Lost',4],
+ ['l6','Pencil Case with Star Zipper','Stationery','Light blue pencil case with a star-shaped zipper pull. Contains two pens and a ruler.','#5FA8FF','Lost',6],
+ ['l7','Red Insulated Bottle','Water Bottles','Red bottle with a black flip-top lid. Found on the playground bench.','#E04848','Found',7],
+ ['l8','Black Sports Bag','Bags','Large black sports bag with white stripes. PE uniform inside.','#243B6B','Lost',8]
+].map(([id,name,category,desc,c,status,n])=>({id,name,category,desc,status,date:iso(n),photo:art(category,c),sample:true,found:status==='Found'?{where:'Handed to the school office',date:iso(n-1>0?n-1:0)}:null}));
+let items=[];
+function load(){try{const r=localStorage.getItem(KEY);items=r?JSON.parse(r):null}catch(e){items=null}
+  if(!items){items=SAMPLES.map(x=>({...x}));save(1)}}
+function save(quiet){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){if(!quiet)toast('Could not save on this device. Your reports will only last until you close this page.',1)}}
+let tt;function toast(m,bad){const t=$('#toast');t.textContent=m;t.className='show'+(bad?' bad':'');clearTimeout(tt);tt=setTimeout(()=>t.className='',3800)}
+const baseUrl=()=>location.href.split('#')[0];
+const itemUrl=id=>baseUrl()+'#item-'+id;
+function makeQR(el,id,size){el.innerHTML='';
+  if(typeof QRCode==='undefined'){el.textContent='QR library could not load. Check your connection.';return}
+  new QRCode(el,{text:itemUrl(id),width:size,height:size,colorDark:'#0B2A5B',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}
+function dlQR(el,item){const c=$('canvas',el);if(!c)return toast('QR code is not ready yet.',1);
+  const o=document.createElement('canvas'),p=24,w=c.width+p*2;o.width=w;o.height=w+70;const x=o.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);x.drawImage(c,p,p);x.fillStyle='#0B2A5B';x.textAlign='center';
+  x.font='bold 22px sans-serif';x.fillText('Find It – Scan if found',w/2,w+20);x.font='16px sans-serif';x.fillText(item.name.slice(0,34),w/2,w+48);
+  const name='findit-qr-'+item.id+'.png';
+  o.toBlob(async blob=>{try{const hasC=!!window.claude,dl=hasC&&await claude.use('downloads');
+    if(dl){await dl.save({filename:name,data:blob});toast('QR code saved. Print it and stick it on the item.')}
+    else if(hasC){toast('Press and hold the QR code to save the image.',1)}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();toast('QR code downloaded. Print it and stick it on the item.')}}
+   catch(e){toast(e&&e.code==='declined'?'Download cancelled.':'Could not save. Press and hold the QR code to save the image.',1)}},'image/png')}
+const card=i=>`<a class="card" href="#item-${i.id}"><img src="${i.photo}" alt="${esc(i.name)}" loading="lazy"><div class="cb"><div class="row"><span class="tag2">${esc(i.category)}</span><span class="st ${i.status}">${i.status}</span></div><h3>${esc(i.name)}</h3><p>${esc(i.desc)}</p><small>Reported ${fmt(i.date)}</small></div></a>`;
+
+/* ---------- views ---------- */
+const hero=()=>`<section class="hero"><div class="wrap"><div><h1>Lost Something at School?</h1><p>Don’t worry! Find It helps you reconnect with your lost belongings quickly and easily.</p><div class="cta"><a class="btn y" href="#report-lost">Report a Lost Item</a><a class="btn o" href="#found">I Found Something</a></div><span class="tag">Lost Today. Found Tomorrow.</span></div>
+<svg viewBox="0 0 440 380" role="img" aria-label="School bag, books, water bottle and a phone showing Find It"><ellipse cx="220" cy="350" rx="210" ry="18" fill="#000" opacity=".2"/>
+<rect x="150" y="14" width="140" height="300" rx="28" fill="#fff"/><rect x="160" y="36" width="120" height="256" rx="16" fill="#DCEBFF"/><rect x="160" y="36" width="120" height="34" rx="16" fill="#1E6BFF"/><text x="220" y="59" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="16" fill="#fff">Find It</text>
+<rect x="170" y="80" width="100" height="44" rx="10" fill="#fff"/><rect x="176" y="86" width="32" height="32" rx="6" fill="#FFC93C"/><rect x="214" y="92" width="48" height="6" rx="3" fill="#0B2A5B"/><rect x="214" y="104" width="30" height="6" rx="3" fill="#9BB3D6"/>
+<rect x="170" y="132" width="100" height="44" rx="10" fill="#fff"/><rect x="176" y="138" width="32" height="32" rx="6" fill="#1E6BFF"/><rect x="214" y="144" width="48" height="6" rx="3" fill="#0B2A5B"/><rect x="214" y="156" width="30" height="6" rx="3" fill="#9BB3D6"/>
+<rect x="190" y="190" width="60" height="60" rx="8" fill="#fff"/><path d="M198 198h16v16h-16zM226 198h16v16h-16zM198 226h16v16h-16zM222 222h8v8h-8zM234 234h8v8h-8zM222 238h8v4h-8z" fill="#0B2A5B"/><rect x="176" y="262" width="88" height="20" rx="10" fill="#FFC93C"/>
+<rect x="14" y="170" width="130" height="170" rx="46" fill="#1E6BFF"/><path d="M50 172q30-50 60 0" stroke="#FFC93C" stroke-width="10" fill="none"/><rect x="38" y="250" width="82" height="62" rx="16" fill="#0B2A5B"/><path d="M38 232h82" stroke="#FFC93C" stroke-width="6" stroke-linecap="round"/>
+<rect x="326" y="150" width="62" height="190" rx="20" fill="#FFC93C"/><rect x="340" y="116" width="34" height="38" rx="9" fill="#fff"/><rect x="326" y="205" width="62" height="40" fill="#0B2A5B" opacity=".25"/>
+<rect x="228" y="318" width="96" height="20" rx="5" fill="#fff"/><rect x="236" y="298" width="82" height="20" rx="5" fill="#FFC93C"/><rect x="396" y="312" width="38" height="28" rx="5" fill="#5FA8FF"/></svg></div></section>`;
+const how=()=>`<section class="wrap"><h2 class="center">How It Works</h2><p class="center hint">Four simple steps from lost to found.</p><div class="steps">${[
+['📸','Upload a photo and description','Upload a photo and a short description of your lost item.'],
+['🔳','Get your unique QR code','The website generates a unique QR code linked to the item’s page.'],
+['📱','Someone scans and reports it','Someone who finds the item scans the QR code and reports it found.'],
+['🤝','Collect it','The owner identifies the item and arranges to get it back.']].map((s,i)=>`<div class="box"><div class="ic">${s[0]}</div><span class="n">Step ${i+1}</span><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('')}</div></section>`;
+const why=()=>`<section class="sec-sky"><div class="wrap"><h2 class="center">Why Choose Find It?</h2><div class="steps">${[
+['⏱️','Saves students time'],['🗂️','Keeps lost-and-found information organized'],['🖼️','Photos help identify belongings'],['🔳','QR codes make reporting quick and easy'],['🏫','Helps the school track reported items']].map(s=>`<div class="box center"><div class="ic" style="margin-inline:auto">${s[0]}</div><h3>${s[1]}</h3></div>`).join('')}</div></div></section>`;
+
+const V={};
+V.home=()=>hero()+`<section class="wrap"><div class="row"><h2>Recently reported</h2><a class="btn" href="#lost">See all items</a></div><div class="grid">${items.filter(i=>i.status==='Lost').slice(0,4).map(card).join('')}</div></section>`+how()+why();
+V.how=()=>how()+why()+`<div class="wrap center"><a class="btn y" href="#report-lost">Report a Lost Item</a></div>`;
+let q='',cat='All',stat='All';
+V.lost=()=>`<section class="wrap"><h1>Lost Items</h1><p class="hint">Search the school’s lost-and-found list. Tap an item to see its page.</p><div class="controls"><input id="q" type="search" placeholder="Search items, e.g. bottle, blue, notebook" aria-label="Search items" value="${esc(q)}"><select id="stat" aria-label="Status"><option>All</option><option>Lost</option><option>Found</option></select><div class="chips" id="chips">${['All',...CATS].map(c=>`<button class="chip${c===cat?' on':''}" data-c="${c}">${c}</button>`).join('')}</div></div><div class="grid" id="grid"></div></section>`;
+function grid(){const t=q.trim().toLowerCase();
+  const l=items.filter(i=>(cat==='All'||i.category===cat)&&(stat==='All'||i.status===stat)&&(!t||(i.name+' '+i.desc+' '+i.category).toLowerCase().includes(t)));
+  $('#grid').innerHTML=l.length?l.map(card).join(''):'<div class="empty"><h3>No items match</h3>Try another word or category, or <a href="#report-lost"><b>report a lost item</b></a>.</div>'}
+function bindLost(){$('#stat').value=stat;grid();
+  $('#q').oninput=e=>{q=e.target.value;grid()};$('#stat').onchange=e=>{stat=e.target.value;grid()};
+  $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));grid()}}
+
+V['report-lost']=()=>`<section class="wrap"><h1 class="center">Report a Lost Item</h1><p class="center hint">Takes one minute. No account needed.</p><div class="formbox" id="rl"><form id="lf" class="box" novalidate>
+<div class="f"><label for="n">Item name</label><input id="n" maxlength="60" placeholder="e.g. Blue backpack"><span class="err" id="e-n"></span></div>
+<div class="f"><label for="c">Category</label><select id="c"><option value="">Choose a category</option>${CATS.map(c=>`<option>${c}</option>`).join('')}</select><span class="err" id="e-c"></span></div>
+<div class="f"><label for="p">Item photo</label><input id="p" type="file" accept="image/*"><span class="hint">A clear photo helps people recognise your item.</span><span class="err" id="e-p"></span></div>
+<div class="f"><label for="d">Short description</label><textarea id="d" rows="3" maxlength="200" placeholder="Colour, size, stickers, marks…"></textarea><span class="err" id="e-d"></span></div>
+<div class="f"><label for="t">Date lost</label><input id="t" type="date" max="${iso(0)}" value="${iso(0)}"><span class="err" id="e-t"></span></div>
+<button class="btn big" type="submit">Submit report</button><div class="priv">🔒 Please don’t write phone numbers, addresses or other private details. Collection is arranged through the school office.</div></form></div></section>`;
+const PRIV=/(\d[\s-]?){7,}|@/;
+function shrink(file){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const k=Math.min(1,520/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.78))};im.src=r.result};r.readAsDataURL(file)})}
+function bindReport(){$('#lf').onsubmit=async e=>{e.preventDefault();
+  const v=id=>$('#'+id).value.trim(),set=(k,m)=>{$('#e-'+k).textContent=m||'';return !m};
+  const file=$('#p').files[0];
+  const ok=[set('n',v('n').length<2?'Enter the item’s name (at least 2 letters).':''),set('c',v('c')?'':'Choose a category.'),
+   set('d',v('d').length<10?'Write at least 10 characters so others can identify it.':PRIV.test(v('d'))?'Remove phone numbers or email addresses for privacy.':''),
+   set('t',!v('t')?'Pick the date it was lost.':v('t')>iso(0)?'The date cannot be in the future.':''),
+   set('p',file&&!file.type.startsWith('image/')?'Please choose an image file (JPG or PNG).':file&&file.size>10e6?'Photo is too large. Choose one under 10 MB.':'')].every(Boolean);
+  if(!ok)return toast('Please fix the highlighted fields.',1);
+  let photo;try{photo=file?await shrink(file):art(v('c'),'#1E6BFF')}catch(x){set('p','That photo could not be read. Try another one.');return toast('Photo problem.',1)}
+  const it={id:'x'+Date.now().toString(36),name:v('n'),category:v('c'),desc:v('d'),date:v('t'),status:'Lost',photo,found:null};
+  items.unshift(it);save();toast('Report submitted!');
+  $('#rl').innerHTML=`<div class="ok"><h2>🎉 Report submitted!</h2><p><b>${esc(it.name)}</b> is now on the Lost Items page. Print this QR code and stick it on the item.</p><div class="qr" id="qrs"></div><p class="hint">Scanning opens the item’s page. It contains no personal information. You can also press and hold the QR code to save it.</p><div class="cta" style="justify-content:center"><button class="btn" id="dq">Download QR code</button><a class="btn y" href="#item-${it.id}">View item page</a><a class="btn o" href="#lost">Lost Items</a></div></div>`;
+  makeQR($('#qrs'),it.id,200);$('#dq').onclick=()=>dlQR($('#qrs'),it);scrollTo(0,0)}}
+
+V.found=()=>`<section class="wrap"><h1 class="center">Report a Found Item</h1><p class="center hint" style="max-width:40rem;margin:0 auto">Best way: scan the QR sticker on the item with your phone camera. It opens the item’s page with a <b>Report Found</b> button. No sticker? Pick the matching item below.</p><div class="grid" style="margin-top:1.5rem">${items.filter(i=>i.status==='Lost').map(card).join('')||'<div class="empty">No items are currently marked lost. Thank you for checking!</div>'}</div><div class="priv center" style="margin-top:1.5rem">🔒 Keep it safe and hand it to a teacher or the school office if you can.</div></section>`;
+
+let openForm=false;
+V.item=id=>{const i=items.find(x=>x.id===id);
+  if(!i)return`<section class="wrap center"><h1>Item not found</h1><p>This QR code or link doesn’t match an item on this device. It may have been removed.</p><a class="btn" href="#lost">Browse Lost Items</a></section>`;
+  const fd=i.found;
+  return`<section class="wrap"><a href="#lost">← Back to Lost Items</a><div class="itemgrid"><div><img class="big" src="${i.photo}" alt="${esc(i.name)}"></div><div>
+  <div class="row" style="justify-content:flex-start"><span class="tag2">${esc(i.category)}</span><span class="st ${i.status}">${i.status}</span></div><h1>${esc(i.name)}</h1><p>${esc(i.desc)}</p>
+  <dl><dt>Category</dt><dd>${esc(i.category)}</dd><dt>Date reported</dt><dd>${fmt(i.date)}</dd><dt>Status</dt><dd>${i.status==='Found'?'Found – waiting for its owner':'Still lost'}</dd></dl>
+  ${i.status==='Lost'?`<button class="btn y big" id="rf">Report Found</button>
+  <form id="ff" class="box" novalidate hidden style="margin-top:1rem"><h3>Thank you for helping!</h3>
+  <div class="f"><label for="w">Where is the item now?</label><select id="w"><option value="">Choose one</option><option>Handed to the school office</option><option>Handed to a teacher</option><option>I have it and will bring it to the school office</option></select><span class="err" id="e-w"></span></div>
+  <div class="f"><label for="m">Note (optional)</label><textarea id="m" rows="2" maxlength="160" placeholder="Where did you find it? What condition is it in?"></textarea><span class="err" id="e-m"></span></div>
+  <button class="btn big" type="submit">Confirm: I found this item</button><div class="priv">🔒 Don’t share phone numbers or addresses. The school office will arrange the handover.</div></form>`
+  :`<div class="banner"><b>✅ Good news! This item has been found.</b><br>${esc(fd&&fd.where||'It is safe')}${fd&&fd.date?' on '+fmt(fd.date):''}.<br>Owner: visit the school office and show this page. Staff will check it’s yours before handing it over.</div>`}
+  </div></div><div class="box center" style="margin-top:2rem"><h3>QR code for this item</h3><p class="hint">Stick it on the item. Anyone who scans it lands on this page. No personal details inside.</p><div class="qr" id="qri"></div><div class="cta" style="justify-content:center"><button class="btn" id="dq">Download QR code</button><button class="btn o" id="cp">Copy link</button></div><p class="hint" id="lk" style="word-break:break-all;margin:.8rem 0 0"></p></div></section>`};
+function bindItem(id){const want=openForm;openForm=false;const i=items.find(x=>x.id===id);if(!i)return;
+  makeQR($('#qri'),id,180);$('#lk').textContent=itemUrl(id);$('#dq').onclick=()=>dlQR($('#qri'),i);
+  $('#cp').onclick=()=>{const u=itemUrl(id);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link copied!'),()=>toast('Copy failed. Use the QR code instead.',1))};
+  const rf=$('#rf');if(!rf)return;
+  const show=()=>{$('#ff').hidden=false;rf.hidden=true;$('#w').focus()};
+  rf.onclick=show;if(want)show()
+  $('#ff').onsubmit=e=>{e.preventDefault();const w=$('#w').value,m=$('#m').value.trim();
+    $('#e-w').textContent=w?'':'Tell us where the item is now.';
+    $('#e-m').textContent=PRIV.test(m)?'Remove phone numbers or email addresses for privacy.':'';
+    if(!w||PRIV.test(m))return toast('Please fix the highlighted fields.',1);
+    i.status='Found';i.found={where:w,note:m,date:iso(0)};save();toast('Thank you! The item is now marked as Found.');render()}}
+V.contact=()=>`<section class="wrap"><h1 class="center">Contact Us</h1><p class="center hint">Questions about Find It or an item? Send the Find It team a message.</p><div class="formbox"><form id="cf" class="box" novalidate><div class="f"><label for="cn">First name</label><input id="cn" maxlength="40"><span class="err" id="e-cn"></span></div><div class="f"><label for="cm">Message</label><textarea id="cm" rows="4" maxlength="300"></textarea><span class="err" id="e-cm"></span></div><button class="btn big" type="submit">Send message</button><div class="priv">🔒 We never ask for phone numbers or addresses. Item collection happens at the school office.</div></form></div></section>`;
+function bindContact(){$('#cf').onsubmit=e=>{e.preventDefault();const n=$('#cn').value.trim(),m=$('#cm').value.trim();
+  $('#e-cn').textContent=n?'':'Enter your first name.';$('#e-cm').textContent=m.length<10?'Write at least 10 characters.':PRIV.test(m)?'Remove phone numbers or email addresses.':'';
+  if(!n||m.length<10||PRIV.test(m))return toast('Please fix the highlighted fields.',1);
+  $('#cf').parentElement.innerHTML=`<div class="ok"><h2>Message sent!</h2><p>Thanks, ${esc(n)}. The Find It team will reply through the school.</p><a class="btn" href="#home">Back to Home</a></div>`;toast('Message sent!')}}
+
+function render(){const h=location.hash.slice(1)||'home',app=$('#app');let r=h,id='';
+  if(h.startsWith('item-')){r='item';id=h.slice(5)}else if(!V[h])r='home';
+  app.innerHTML=r==='item'?V.item(id):V[r]();
+  document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('on',a.dataset.r===(r==='item'?'lost':r)));
+  $('#links').classList.remove('open');
+  if(r==='lost')bindLost();if(r==='report-lost')bindReport();if(r==='item')bindItem(id);if(r==='contact')bindContact()}
+let prev=location.hash.slice(1)||'home';
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);openForm=h.startsWith('item-')&&prev==='found';prev=h||'home';render();scrollTo(0,0)});
+$('#burger').onclick=()=>$('#links').classList.toggle('open');
+$('#links').onclick=()=>$('#links').classList.remove('open');
+let rs=0;$('#reset').onclick=e=>{if(!rs){rs=1;e.target.textContent='Click again to erase your reports and restore sample items';setTimeout(()=>{rs=0;e.target.textContent='Reset demo data'},4000);return}
+  rs=0;e.target.textContent='Reset demo data';try{localStorage.removeItem(KEY)}catch(x){}load();render();toast('Demo data restored.')};
+load();render();
+</script>
+</body>
+</html>
